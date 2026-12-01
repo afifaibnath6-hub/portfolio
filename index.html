@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Afifa Ibnath — Personal Journal &amp; Portfolio</title>
+
+  <!-- Fonts: Handwritten Script, Editorial Serif & Clean Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. STUDIO GHIBLI FOREST JOURNAL PALETTE & DARK MODE VARIABLES
+       ========================================================================== */
+    :root {
+      --bg-paper: #f6f1e3;
+      --bg-card: #fcfaf3;
+      --bg-card-alt: #ede6d3;
+      --text-main: #233126;
+      --text-muted: #526354;
+      --forest-green: #26442f;
+      --moss-green: #537051;
+      --muted-olive: #85946b;
+      --accent-red: #b84239;
+      --accent-red-soft: rgba(184, 66, 57, 0.12);
+      --accent-gold: #b68936;
+      --border-soft: rgba(38, 68, 47, 0.16);
+      --shadow-paper: 0 12px 32px rgba(35, 49, 38, 0.08);
+      --tape-color: rgba(215, 206, 178, 0.78);
+      --sticker-blend: multiply;
+    }
+
+    [data-theme="dark"] {
+      --bg-paper: #101b14;
+      --bg-card: #17251c;
+      --bg-card-alt: #1f3125;
+      --text-main: #e8e3d3;
+      --text-muted: #a4b3a4;
+      --forest-green: #9ec4a4;
+      --moss-green: #7ba182;
+      --muted-olive: #95a57a;
+      --accent-red: #e06c62;
+      --accent-red-soft: rgba(224, 108, 98, 0.16);
+      --accent-gold: #d6af60;
+      --border-soft: rgba(158, 196, 164, 0.16);
+      --shadow-paper: 0 16px 38px rgba(0, 0, 0, 0.48);
+      --tape-color: rgba(133, 148, 107, 0.32);
+      --sticker-blend: normal;
+    }
+
+    /* ==========================================================================
+       2. BASE STYLES & VINTAGE PAPER GRAIN TEXTURE
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.75;
+      transition: background-color 0.4s ease, color 0.4s ease;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle vintage paper grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.038;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Willow overhang decoration at top right */
+    .willow-canopy {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: min(460px, 56vw);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.88;
+      mix-blend-mode: var(--sticker-blend);
+      transition: opacity 0.4s ease;
+    }
+
+    [data-theme="dark"] .willow-canopy {
+      opacity: 0.25;
+      border-bottom-left-radius: 50%;
+    }
+
+    /* ==========================================================================
+       3. STICKY NAVIGATION & FOREST NIGHT TOGGLE
+       ========================================================================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      background-color: color-mix(in srgb, var(--bg-paper) 86%, transparent);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: 'Caveat', cursive;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--forest-green);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.15rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: color 0.25s ease;
+    }
+
+    nav a:hover {
+      color: var(--forest-green);
+    }
+
+    .theme-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--forest-green);
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-family: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.25s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .theme-btn:hover {
+      border-color: var(--moss-green);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       4. LAYOUT, SECTION HEADERS & HANDWRITTEN ACCENTS
+       ========================================================================== */
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    section {
+      padding: 4.5rem 0;
+      border-bottom: 1px dashed var(--border-soft);
+      position: relative;
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .kicker {
+      font-family: 'Caveat', cursive;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--moss-green);
+      display: block;
+      margin-bottom: 0.1rem;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--forest-green);
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: clamp(2.1rem, 4vw, 2.75rem);
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+
+    .section-lead {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      max-width: 62ch;
+      margin-bottom: 2.1rem;
+    }
+
+    .botanical-sep {
+      text-align: center;
+      color: var(--muted-olive);
+      letter-spacing: 0.65rem;
+      font-size: 0.95rem;
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       5. HOME / HERO SCRAPBOOK PORTRAIT (ORIGINAL RATIO PRESERVED)
+       ========================================================================== */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+      padding-top: 2.75rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 5.2vw, 3.8rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero-intro {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 52ch;
+      margin-bottom: 1.65rem;
+    }
+
+    .academic-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .academic-pill {
+      font-size: 0.84rem;
+      color: var(--forest-green);
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    /* Scrapbook Portrait Frame */
+    .portrait-stage {
+      position: relative;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .scrapbook-portrait {
+      background: var(--bg-card);
+      padding: 14px 14px 36px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-paper);
+      transform: rotate(1.6deg);
+      transition: transform 0.35s ease;
+      position: relative;
+    }
+
+    .scrapbook-portrait:hover {
+      transform: rotate(0deg) translateY(-4px);
+    }
+
+    /* Washi tape corners */
+    .scrapbook-portrait::before,
+    .scrapbook-portrait::after {
+      content: "";
+      position: absolute;
+      width: 92px;
+      height: 24px;
+      background: var(--tape-color);
+      backdrop-filter: blur(2px);
+      z-index: 3;
+    }
+
+    .scrapbook-portrait::before {
+      top: -11px;
+      left: 20px;
+      transform: rotate(-7deg);
+    }
+
+    .scrapbook-portrait::after {
+      bottom: -10px;
+      right: 22px;
+      transform: rotate(-5deg);
+    }
+
+    /* Original aspect ratio strictly preserved */
+    .scrapbook-portrait img.main-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 2px;
+    }
+
+    .handwritten-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 1.3rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 0.65rem;
+    }
+
+    .sticker-dragonfly {
+      position: absolute;
+      top: -34px;
+      right: -30px;
+      width: 90px;
+      height: auto;
+      mix-blend-mode: var(--sticker-blend);
+      pointer-events: none;
+      transform: rotate(8deg);
+    }
+
+    .sticker-lotus {
+      position: absolute;
+      bottom: -24px;
+      left: -34px;
+      width: 98px;
+      height: auto;
+      mix-blend-mode: var(--sticker-blend);
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       6. ABOUT ME + FAVOURITE SEASON (SUMMER) & COLOR (RED + GHIBLI STICKERS)
+       ========================================================================== */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .journal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 2rem;
+      box-shadow: var(--shadow-paper);
+      position: relative;
+    }
+
+    .favorites-stack {
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .fav-note {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 1.3rem 1.4rem;
+      box-shadow: var(--shadow-paper);
+      position: relative;
+    }
+
+    .fav-note.red-theme {
+      border-left: 4px solid var(--accent-red);
+      background: linear-gradient(135deg, var(--bg-card) 75%, var(--accent-red-soft));
+    }
+
+    .fav-note.summer-theme {
+      border-left: 4px solid var(--accent-gold);
+    }
+
+    .fav-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .fav-label {
+      font-family: 'Caveat', cursive;
+      font-size: 1.35rem;
+      color: var(--moss-green);
+    }
+
+    .red-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 600;
+      color: var(--accent-red);
+      font-size: 1.05rem;
+    }
+
+    .red-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent-red);
+      box-shadow: 0 0 0 3px var(--accent-red-soft);
+      display: inline-block;
+    }
+
+    /* Small Ghibli-inspired whimsical red stickers beside Red */
+    .ghibli-red-stickers {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .mini-sticker-pill {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      transition: transform 0.25s ease;
+    }
+
+    .mini-sticker-pill:hover {
+      transform: rotate(-8deg) scale(1.1);
+    }
+
+    /* ==========================================================================
+       7. EDUCATION TIMELINE
+       ========================================================================== */
+    .timeline {
+      position: relative;
+      padding-left: 1.85rem;
+      border-left: 2px solid var(--muted-olive);
+      display: grid;
+      gap: 1.65rem;
+    }
+
+    .timeline-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 1.6rem 1.85rem;
+      box-shadow: var(--shadow-paper);
+      position: relative;
+    }
+
+    .timeline-card::before {
+      content: "✿";
+      position: absolute;
+      left: -2.48rem;
+      top: 1.55rem;
+      background: var(--bg-paper);
+      color: var(--moss-green);
+      font-size: 1.05rem;
+      padding: 2px 4px;
+    }
+
+    .edu-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--moss-green);
+      background: var(--bg-card-alt);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+    }
+
+    .timeline-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .timeline-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ==========================================================================
+       8. HOBBIES, CREATIVE PURSUITS & FEATURED OIL PAINTING (VIBRANT)
+       ========================================================================== */
+    .hobbies-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .hobby-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .hobby-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1.15rem 1.35rem;
+      box-shadow: var(--shadow-paper);
+    }
+
+    .hobby-item h3 {
+      font-size: 1.32rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .hobby-item p {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+    }
+
+    /* Featured Greatest Artwork Frame with Lighting & Vibrancy Enhancement */
+    .artwork-easel {
+      background: var(--bg-card);
+      padding: 16px 16px 26px;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      box-shadow: var(--shadow-paper);
+      position: relative;
+    }
+
+    .artwork-easel::before {
+      content: "Studio Archive • Longest & Greatest Piece";
+      display: block;
+      font-family: 'Caveat', cursive;
+      font-size: 1.25rem;
+      color: var(--moss-green);
+      margin-bottom: 0.65rem;
+    }
+
+    .artwork-easel img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+      /* Enhances low-room-light photo so greens, golds & skin tones glow vibrantly */
+      filter: brightness(1.14) contrast(1.09) saturate(1.24);
+      transition: filter 0.35s ease, transform 0.35s ease;
+    }
+
+    .artwork-easel:hover img {
+      filter: brightness(1.18) contrast(1.11) saturate(1.28);
+    }
+
+    /* ==========================================================================
+       9. ADVENTURES & EXPLORATION (COUNTRIES, TREKS, ASPIRATIONS & NIRMAL PURJA)
+       ========================================================================== */
+    .sub-heading {
+      font-size: 1.65rem;
+      margin: 2.4rem 0 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    /* Countries Visited Grid */
+    .countries-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .postcard {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 10px 16px;
+      box-shadow: var(--shadow-paper);
+      transition: transform 0.3s ease;
+    }
+
+    .postcard:hover {
+      transform: translateY(-4px);
+    }
+
+    .postcard img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .postcard h4 {
+      font-size: 1.3rem;
+      margin: 0.7rem 0.35rem 0.2rem;
+    }
+
+    .postcard p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin: 0 0.35rem;
+    }
+
+    /* Numbered Trekking Log (01 - 04) */
+    .trek-log {
+      display: grid;
+      gap: 1.35rem;
+    }
+
+    .trek-entry {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-paper);
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .trek-entry img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .trek-num {
+      font-family: 'Caveat', cursive;
+      font-size: 1.35rem;
+      color: var(--moss-green);
+      font-weight: 700;
+    }
+
+    .trek-entry h4 {
+      font-size: 1.45rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .trek-entry p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    /* Places I Dream of Exploring Collage + Wishlist */
+    .dream-exploration {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow-paper);
+      margin-top: 1.25rem;
+    }
+
+    .dream-collage {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 0.85rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .dream-collage-right {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .dream-collage img {
+      width: 100%;
+      height: 100%;
+      max-height: 310px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .dream-collage-right img {
+      max-height: 150px;
+    }
+
+    .destination-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.9rem;
+    }
+
+    .dest-tag {
+      font-size: 0.84rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: var(--bg-card-alt);
+      color: var(--forest-green);
+      border: 1px solid var(--border-soft);
+    }
+
+    /* Nirmal Purja Inspiration Card */
+    .inspiration-card {
+      margin-top: 1.75rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--forest-green);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-paper);
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .inspiration-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    /* ==========================================================================
+       10. LITERARY SHELF & FAVOURITE CINEMA
+       ========================================================================== */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .book-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: var(--shadow-paper);
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .book-card img {
+      width: 72px;
+      height: 108px;
+      object-fit: cover;
+      border-radius: 6px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      background: var(--bg-card-alt);
+    }
+
+    .book-card h4 {
+      font-size: 1.25rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .book-author {
+      font-size: 0.84rem;
+      color: var(--moss-green);
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+    }
+
+    .book-note {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .cinema-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.75rem;
+      max-width: 720px;
+    }
+
+    .cinema-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px 12px 18px;
+      box-shadow: var(--shadow-paper);
+      text-align: center;
+    }
+
+    .cinema-card img {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      margin-bottom: 0.85rem;
+    }
+
+    .cinema-card h4 {
+      font-size: 1.4rem;
+    }
+
+    .cinema-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       11. SKILLS & COLLECTED PHOTOGRAPHY GALLERY
+       ========================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1.45rem;
+      box-shadow: var(--shadow-paper);
+    }
+
+    .skill-box h3 {
+      font-size: 1.38rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .skill-box p {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+    }
+
+    /* Scrapbook Photography Masonry / Grid */
+    .photo-gallery {
+      columns: 3 250px;
+      column-gap: 1.35rem;
+    }
+
+    .memory-frame {
+      break-inside: avoid;
+      background: var(--bg-card);
+      padding: 10px 10px 18px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-paper);
+      margin-bottom: 1.35rem;
+      transition: transform 0.3s ease;
+    }
+
+    .memory-frame:hover {
+      transform: translateY(-4px);
+    }
+
+    .memory-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 3px;
+    }
+
+    .memory-frame img.botanical-cutout {
+      mix-blend-mode: var(--sticker-blend);
+    }
+
+    .memory-frame figcaption {
+      font-family: 'Caveat', cursive;
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 0.6rem;
+    }
+
+    /* ==========================================================================
+       12. FUTURE GOALS & FOOTER
+       ========================================================================== */
+    .goals-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 2.2rem;
+      box-shadow: var(--shadow-paper);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .goals-lotus-accent {
+      width: 115px;
+      height: auto;
+      float: right;
+      margin: 0 0 1rem 1.5rem;
+      mix-blend-mode: var(--sticker-blend);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.75rem 1.5rem 3.75rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    footer a {
+      color: var(--forest-green);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--moss-green);
+    }
+
+    /* Gentle Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .hero, .about-layout, .hobbies-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .portrait-stage {
+        order: -1;
+        max-width: 280px;
+      }
+      .trek-entry, .inspiration-card {
+        grid-template-columns: 1fr;
+      }
+      .dream-collage {
+        grid-template-columns: 1fr;
+      }
+      nav ul {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hanging Willow Canopy Cutout -->
+  <img src="willow.jpg" alt="" class="willow-canopy" aria-hidden="true">
+
+  <!-- Sticky Header -->
+  <header>
+    <div class="nav-inner">
+      <a href="#home" class="brand">✿ Afifa Ibnath</a>
+      <nav aria-label="Main Navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#hobbies">Hobbies &amp; Art</a></li>
+          <li><a href="#adventures">Exploration</a></li>
+          <li><a href="#library">Books &amp; Films</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#goals">Goals</a></li>
+        </ul>
+      </nav>
+      <button class="theme-btn" id="themeToggle" aria-label="Switch color theme">
+        <span id="themeIcon">☾</span>
+        <span id="themeLabel">Forest Night</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         1. HOME
+         ====================================================================== -->
+    <section id="home" class="hero reveal">
+      <div>
+        <span class="kicker">Field Notes, Sketches &amp; Horizons</span>
+        <h1>Afifa Ibnath</h1>
+        <p class="hero-intro">
+          First-year Higher Secondary student, painter, reader, and mountain trail seeker. This personal journal brings together my academic path, creative work, and the landscapes that keep me curious about the wider world.
+        </p>
+        <div class="academic-pill-row">
+          <span class="academic-pill"><strong>College:</strong> Rajshahi Cantonment Public School and College</span>
+          <span class="academic-pill"><strong>Form:</strong> Tagar</span>
+          <span class="academic-pill"><strong>Roll:</strong> 332</span>
+        </div>
+      </div>
+
+      <div class="portrait-stage">
+        <img src="dragonfly.jpg" alt="" class="sticker-dragonfly" aria-hidden="true">
+        <figure class="scrapbook-portrait">
+          <img src="portrait.jpg" alt="Portrait of Afifa Ibnath framed by green foliage and stone" class="main-photo">
+          <figcaption class="handwritten-caption">Quiet afternoon among leaves &amp; stone</figcaption>
+        </figure>
+        <img src="lotus-single.jpg" alt="" class="sticker-lotus" aria-hidden="true">
+      </div>
+    </section>
+
+    <div class="botanical-sep">✿ ❀ ✿</div>
+
+    <!-- ======================================================================
+         2. ABOUT ME + FAVOURITE SEASON & COLOUR
+         ====================================================================== -->
+    <section id="about" class="reveal">
+      <span class="kicker">01 — Personal Notes</span>
+      <h2>About Me</h2>
+      <div class="about-layout">
+        <div class="journal-card">
+          <p style="margin-bottom: 1rem;">
+            I am currently a First-Year Higher Secondary (HSC) student at <strong>Rajshahi Cantonment Public School and College</strong>. Whether I am working on a large canvas, singing, learning HTML in ICT class, or walking a mountain ridge, I am drawn to things crafted with patience and sincerity.
+          </p>
+          <p>
+            I value quiet reflection just as much as bold exploration—finding inspiration in classic literature, thoughtful cinema, and the natural world.
+          </p>
+        </div>
+
+        <div class="favorites-stack">
+          <!-- Favourite Season: Summer -->
+          <div class="fav-note summer-theme">
+            <div class="fav-header">
+              <span class="fav-label">Favourite Season</span>
+              <!-- Custom sun & leaf SVG accent -->
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="color: var(--accent-gold);" aria-hidden="true">
+                <circle cx="12" cy="12" r="4.5"></circle>
+                <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"></path>
+              </svg>
+            </div>
+            <h3 style="font-size: 1.45rem;">Summer</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.25rem;">
+              Long golden afternoons, lush green canopies, and bright skies made for painting and wandering outdoors.
+            </p>
+          </div>
+
+          <!-- Favourite Colour: Red + Small Ghibli-Inspired Stickers -->
+          <div class="fav-note red-theme">
+            <div class="fav-header">
+              <span class="fav-label">Favourite Colour</span>
+              <div class="ghibli-red-stickers" title="Whimsical red Ghibli-inspired accents">
+                <!-- Sticker 1: Little Red Ribbon / Bow -->
+                <span class="mini-sticker-pill" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" width="24" height="24">
+                    <path d="M16 16 C10 10, 4 11, 5 17 C6 22, 12 19, 16 16 Z" fill="#c93b32"/>
+                    <path d="M16 16 C22 10, 28 11, 27 17 C26 22, 20 19, 16 16 Z" fill="#c93b32"/>
+                    <path d="M15 17 L11 26 M17 17 L21 26" stroke="#c93b32" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="16" cy="16" r="2.4" fill="#9e261f"/>
+                  </svg>
+                </span>
+                <!-- Sticker 2: Red Camellia / Forest Blossom -->
+                <span class="mini-sticker-pill" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" width="24" height="24">
+                    <circle cx="16" cy="10" r="5" fill="#d14338"/>
+                    <circle cx="22" cy="15" r="5" fill="#c93b32"/>
+                    <circle cx="19" cy="21" r="5" fill="#b83228"/>
+                    <circle cx="13" cy="21" r="5" fill="#c93b32"/>
+                    <circle cx="10" cy="15" r="5" fill="#d14338"/>
+                    <circle cx="16" cy="16" r="3" fill="#f2c94c"/>
+                  </svg>
+                </span>
+                <!-- Sticker 3: Paper Lantern / Red Berry Sprig -->
+                <span class="mini-sticker-pill" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" width="24" height="24">
+                    <path d="M8 24 Q16 16 24 8" stroke="#4f6d4e" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <circle cx="13" cy="15" r="3.2" fill="#c93b32"/>
+                    <circle cx="19" cy="19" r="3.2" fill="#d14338"/>
+                    <circle cx="21" cy="11" r="2.8" fill="#b83228"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+            <div class="red-badge">
+              <span class="red-dot"></span>
+              <span>Crimson &amp; Warm Red</span>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.3rem;">
+              A color of warmth, courage, and vivid brushstrokes against deep forest greens.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. EDUCATION
+         ====================================================================== -->
+    <section id="education" class="reveal">
+      <span class="kicker">02 — Academic Journey</span>
+      <h2>Education</h2>
+      <div class="timeline">
+        <article class="timeline-card">
+          <span class="edu-tag">Current Education • HSC First Year</span>
+          <h3>Rajshahi Cantonment Public School and College</h3>
+          <p>
+            Currently pursuing Higher Secondary Certificate (HSC), First Year. Developing analytical discipline and foundational web development skills in ICT.<br>
+            <strong>Form:</strong> Tagar &nbsp;•&nbsp; <strong>Roll:</strong> 332
+          </p>
+        </article>
+
+        <article class="timeline-card">
+          <span class="edu-tag">Previous Education • Completed SSC</span>
+          <h3>Square High School and College</h3>
+          <p>
+            Completed Secondary School Certificate (SSC), building strong academic habits, curiosity across sciences and humanities, and creative confidence.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. HOBBIES, CREATIVE PURSUITS & GREATEST ARTWORK
+         ====================================================================== -->
+    <section id="hobbies" class="reveal">
+      <span class="kicker">03 — Studio &amp; Craft</span>
+      <h2>Hobbies &amp; Creative Interests</h2>
+      <p class="section-lead">
+        Outside the classroom, most of my hours go into visual art, melody, written reflection, and framing the world through a camera lens.
+      </p>
+
+      <div class="hobbies-wrapper">
+        <div class="hobby-list">
+          <div class="hobby-item">
+            <h3>Painting &amp; Fine Art</h3>
+            <p>Working on expressive portraits, rich color blending, and large-scale canvas pieces that capture warmth and emotion.</p>
+          </div>
+          <div class="hobby-item">
+            <h3>Writing</h3>
+            <p>Journaling personal reflections, travel notes, and quiet observations inspired by literature and everyday life.</p>
+          </div>
+          <div class="hobby-item">
+            <h3>Singing &amp; Musical Instruments</h3>
+            <p>Exploring vocal melodies and playing musical instruments as a calm, expressive counterpart to visual art.</p>
+          </div>
+          <div class="hobby-item">
+            <h3>Photography</h3>
+            <p>Documenting historical architecture, mountain ridges, soft natural light, and candid moments from my travels.</p>
+          </div>
+        </div>
+
+        <!-- Longest & Greatest Artwork (Vibrant Lighting Enhanced) -->
+        <figure class="artwork-easel">
+          <img src="artwork-portrait.jpg" alt="Large oil portrait painting on canvas by Afifa Ibnath">
+          <figcaption class="handwritten-caption">Oil portrait on canvas — my longest and most detailed painting</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. ADVENTURES & EXPLORATION (COUNTRIES, TREKS, DREAMS & NIRMAL PURJA)
+         ====================================================================== -->
+    <section id="adventures" class="reveal">
+      <span class="kicker">04 — Field Log &amp; Horizons</span>
+      <h2>Adventures &amp; Exploration</h2>
+      <p class="section-lead">
+        <strong>Ambition: Global Exploration.</strong> Traveling across borders and climbing high trails has taught me resilience, humility, and awe for the natural world.
+      </p>
+
+      <!-- 5A. Countries Visited -->
+      <h3 class="sub-heading">Countries I Have Visited</h3>
+      <div class="countries-grid">
+        <article class="postcard">
+          <img src="country-china.jpg" alt="Mountain landscapes and heritage of China">
+          <h4>China</h4>
+          <p>Misty mountain ridges, ancient pathways, and vast timeless scenery.</p>
+        </article>
+        <article class="postcard">
+          <img src="country-egypt.jpg" alt="Desert horizons and pyramids of Egypt">
+          <h4>Egypt</h4>
+          <p>Golden desert light and monumental history standing across centuries.</p>
+        </article>
+        <article class="postcard">
+          <img src="country-india.jpg" alt="Sandstone palace on calm water in India">
+          <h4>India</h4>
+          <p>Carved sandstone forts, tranquil lakes, and vibrant architectural heritage.</p>
+        </article>
+        <article class="postcard">
+          <img src="country-mexico.jpg" alt="Colorful hillside architecture in Mexico">
+          <h4>Mexico</h4>
+          <p>Sunlit hillside towns alive with color, texture, and cultural warmth.</p>
+        </article>
+      </div>
+
+      <!-- 5B. Trekking Experiences (01 - 04) -->
+      <h3 class="sub-heading">Trekking Experiences</h3>
+      <div class="trek-log">
+        <article class="trek-entry">
+          <img src="trek-saka-haphong.jpg" alt="Summit view from Saka Haphong">
+          <div>
+            <span class="trek-num">01 — Highest Peak Reached</span>
+            <h4>Saka Haphong</h4>
+            <p>My highest summit milestone so far—standing above rolling cloud layers after a steep, unforgettable climb.</p>
+          </div>
+        </article>
+
+        <article class="trek-entry">
+          <img src="trek-zow-tlang.jpg" alt="Mountain ridge trail at Zow Tlang">
+          <div>
+            <span class="trek-num">02 — Ridge Trail</span>
+            <h4>Zow Tlang</h4>
+            <p>A remote, windswept mountain journey preserved through trail photographs, quiet ridges, and wild greenery.</p>
+          </div>
+        </article>
+
+        <article class="trek-entry">
+          <img src="trek-dumlong.jpg" alt="Forested slopes of Dumlong">
+          <div>
+            <span class="trek-num">03 — Deep Forest Ascent</span>
+            <h4>Dumlong</h4>
+            <p>Dense hill forests, rugged footpaths, and the rewarding stillness of high-altitude wilderness.</p>
+          </div>
+        </article>
+
+        <article class="trek-entry">
+          <img src="trek-kanchenjunga.jpg" alt="Snow peaks toward Kanchenjunga North">
+          <div>
+            <span class="trek-num">04 — Unfinished Horizon</span>
+            <h4>Kanchenjunga North</h4>
+            <p>An attempted expedition where I could not reach the final peak—an honest reminder that mountains set their own terms and every step upward still shapes you.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- 5C. Places I Want to Explore -->
+      <h3 class="sub-heading">Places I Dream of Exploring</h3>
+      <div class="dream-exploration">
+        <div class="dream-collage">
+          <img src="dream-himalayas.jpg" alt="Golden sunrise over snow-covered Himalayan peaks">
+          <div class="dream-collage-right">
+            <img src="dream-ebc.jpg" alt="Prayer flags and high glacial peaks near Everest Base Camp">
+            <img src="dream-ladakh.jpg" alt="High mountain valley and river in Ladakh">
+          </div>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">
+          Driven by an ambition for <strong>global exploration</strong>, my future trail map centers on completing a full Himalayan trek and experiencing some of Earth's most dramatic alpine landscapes:
+        </p>
+        <div class="destination-tags">
+          <span class="dest-tag">Nepal</span>
+          <span class="dest-tag">Annapurna</span>
+          <span class="dest-tag">Everest Base Camp</span>
+          <span class="dest-tag">Ladakh</span>
+          <span class="dest-tag">Complete a Himalayan Trek</span>
+          <span class="dest-tag">Iceland</span>
+          <span class="dest-tag">New Zealand</span>
+          <span class="dest-tag">Switzerland</span>
+        </div>
+      </div>
+
+      <!-- 5D. Inspiration: Nirmal Purja -->
+      <div class="inspiration-card">
+        <img src="nirmal-purja.jpg" alt="Mountaineer Nirmal Purja in high-altitude expedition gear">
+        <div>
+          <span class="kicker" style="font-size: 1.35rem;">Source of Inspiration</span>
+          <h3 style="font-size: 1.65rem; margin-bottom: 0.4rem;">Nirmal Purja</h3>
+          <p style="color: var(--text-muted); font-size: 0.94rem;">
+            His fearless dedication, mental endurance, and belief in pushing beyond perceived human limits in the world's highest mountains deeply inspire my own approach to trekking and lifelong exploration.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. LITERARY SHELF & FAVOURITE CINEMA
+         ====================================================================== -->
+    <section id="library" class="reveal">
+      <span class="kicker">05 — Stories That Stay</span>
+      <h2>Books &amp; Cinema</h2>
+
+      <h3 class="sub-heading">Favourite Books</h3>
+      <div class="books-grid">
+        <article class="book-card">
+          <img src="book-midnight-library.jpg" alt="The Midnight Library book cover">
+          <div>
+            <h4>The Midnight Library</h4>
+            <p class="book-author">Matt Haig</p>
+            <p class="book-note">A moving reflection on choices, regret, and appreciating the life we are living.</p>
+          </div>
+        </article>
+
+        <article class="book-card">
+          <img src="book-solitude.jpg" alt="One Hundred Years of Solitude book cover">
+          <div>
+            <h4>One Hundred Years of Solitude</h4>
+            <p class="book-author">Gabriel García Márquez</p>
+            <p class="book-note">Lyrical, generational storytelling woven with memory, myth, and solitude.</p>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="sub-heading">Books That Amazed Me</h3>
+      <div class="books-grid">
+        <article class="book-card">
+          <img src="book-not-quite-dead.jpg" alt="Not Quite Dead Yet book cover">
+          <div>
+            <h4>Not Quite Dead Yet</h4>
+            <p class="book-author">Holly Jackson</p>
+            <p class="book-note">Sharp, gripping suspense that kept me turning pages until the final reveal.</p>
+          </div>
+        </article>
+
+        <article class="book-card">
+          <img src="book-silent-patient.jpg" alt="The Silent Patient book cover">
+          <div>
+            <h4>The Silent Patient</h4>
+            <p class="book-author">Alex Michaelides</p>
+            <p class="book-note">A psychological puzzle built on silence, obsession, and an unforgettable twist.</p>
+          </div>
+        </article>
+
+        <article class="book-card">
+          <img src="book-crime-punishment.jpg" alt="Crime and Punishment book cover">
+          <div>
+            <h4>Crime and Punishment</h4>
+            <p class="book-author">Fyodor Dostoevsky</p>
+            <p class="book-note">An intense, timeless exploration of conscience, guilt, and human redemption.</p>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="sub-heading">Favourite Movies</h3>
+      <div class="cinema-grid">
+        <article class="cinema-card">
+          <img src="movie-good-will-hunting.jpg" alt="Good Will Hunting film poster">
+          <h4>Good Will Hunting</h4>
+          <p>A deeply human story about hidden potential, trust, and choosing your own path.</p>
+        </article>
+
+        <article class="cinema-card">
+          <img src="movie-dead-poets.jpg" alt="Dead Poets Society film poster">
+          <h4>Dead Poets Society</h4>
+          <p>A timeless tribute to poetry, independent thought, and living with passion.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. SKILLS & PHOTOGRAPHY MEMORY GALLERY
+         ====================================================================== -->
+    <section id="skills" class="reveal">
+      <span class="kicker">06 — Capabilities</span>
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>HTML &amp; Web Design</h3>
+          <p>Building structured, semantic webpages with HTML5, custom CSS styling, responsive layouts, and GitHub Pages deployment.</p>
+        </div>
+        <div class="skill-box">
+          <h3>Fine Art &amp; Visual Curation</h3>
+          <p>Oil and acrylic portrait painting, color harmony, travel photography composition, and visual storytelling.</p>
+        </div>
+        <div class="skill-box">
+          <h3>Music, Writing &amp; ICT</h3>
+          <p>Vocal performance, musical instruments, reflective writing, bilingual communication, and academic ICT tools.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="reveal">
+      <span class="kicker">07 — Collected Fragments</span>
+      <h2>Visual Memory Gallery</h2>
+      <p class="section-lead">
+        Frames from journeys, sunlit courtyards, rocky hill trails, and botanical studies gathered along the way.
+      </p>
+
+      <div class="photo-gallery">
+        <figure class="memory-frame">
+          <img src="photo-lake-palace.jpg" alt="Sandstone palace reflected in still water">
+          <figcaption>Still water &amp; golden sandstone reflections</figcaption>
+        </figure>
+
+        <figure class="memory-frame">
+          <img src="lilypads.jpg" alt="Watercolor lily pads and white blossoms" class="botanical-cutout">
+          <figcaption>Botanical study: floating lily pads</figcaption>
+        </figure>
+
+        <figure class="memory-frame">
+          <img src="photo-painted-door.jpg" alt="Intricately painted floral wooden doorway">
+          <figcaption>Hand-painted floral motifs on an old doorway</figcaption>
+        </figure>
+
+        <figure class="memory-frame">
+          <img src="photo-spiral-stairs.jpg" alt="Vintage iron spiral staircase with potted plants">
+          <figcaption>Wrought-iron spiral &amp; courtyard plants</figcaption>
+        </figure>
+
+        <figure class="memory-frame">
+          <img src="photo-hill-goats.jpg" alt="Green rocky hillside dotted with grazing goats">
+          <figcaption>Quiet afternoon on the green hillside</figcaption>
+        </figure>
+
+        <figure class="memory-frame">
+          <img src="photo-turquoise-arch.jpg" alt="Ornate turquoise and gold painted palace arches">
+          <figcaption>Turquoise &amp; gold ceiling frescoes</figcaption>
+        </figure>
+
+        <figure class="memory-frame">
+          <img src="photo-stained-glass.jpg" alt="Sunlit pavilion with colorful stained glass windows">
+          <figcaption>Afternoon light through stained glass</figcaption>
+        </figure>
+
+        <figure class="memory-frame">
+          <img src="photo-quilts.jpg" alt="Handmade patchwork and elephant quilts draped over stone">
+          <figcaption>Hand-stitched patchwork &amp; colors on stone</figcaption>
+        </figure>
+
+        <figure class="memory-frame">
+          <img src="photo-camel-hill.jpg" alt="Decorated camel standing before a rocky green hill">
+          <figcaption>Colors of the desert edge &amp; rocky hills</figcaption>
+        </figure>
+
+        <figure class="memory-frame">
+          <img src="photo-trail-donkey.jpg" alt="Donkey walking along a stony mountain path">
+          <figcaption>A quiet companion along the stone trail</figcaption>
+        </figure>
+
+        <figure class="memory-frame">
+          <img src="photo-sundial.jpg" alt="Geometric stone astronomical structures under clear sky">
+          <figcaption>Geometry, shadow &amp; clear afternoon sky</figcaption>
+        </figure>
+
+        <figure class="memory-frame">
+          <img src="lotus-pair.jpg" alt="Pair of painted white lotus blossoms" class="botanical-cutout">
+          <figcaption>White lotus blossoms in cream &amp; olive</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. FUTURE GOALS
+         ====================================================================== -->
+    <section id="goals" class="reveal">
+      <span class="kicker">08 — Looking Ahead</span>
+      <h2>Future Goals</h2>
+      <div class="goals-panel">
+        <img src="lotus-single.jpg" alt="" class="goals-lotus-accent" aria-hidden="true">
+        <p style="margin-bottom: 1rem;">
+          In the near term, my goal is to excel in my Higher Secondary studies at <strong>Rajshahi Cantonment Public School and College</strong> while continuing to grow as a painter, musician, and creator of thoughtful digital work.
+        </p>
+        <p>
+          Looking further ahead, I aim to pursue higher education that nurtures both intellect and curiosity, while fulfilling my ambition for <strong>global exploration</strong>—standing at Everest Base Camp, trekking across Nepal, Ladakh, Iceland, New Zealand, and Switzerland, and documenting every journey through art and photography.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>✿ &nbsp; Personal Portfolio &amp; Journal • HSC ICT Web Design Project &nbsp; ✿</p>
+    <p style="margin-top: 0.45rem;">
+      Afifa Ibnath • Rajshahi Cantonment Public School and College • Form: Tagar • Roll: 332 •
+      <a href="mailto:your.email@example.com">your.email@example.com</a>
+    </p>
+  </footer>
+
+  <!-- Interactive Script: Forest Night Dark Mode + Scroll Reveal -->
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+    const htmlEl = document.documentElement;
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+      htmlEl.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      themeIcon.textContent = isDark ? '☾' : '☀';
+      themeLabel.textContent = isDark ? 'Forest Night' : 'Morning Paper';
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+  </script>
+</body>
+</html>
